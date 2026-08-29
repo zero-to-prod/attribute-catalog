@@ -1,14 +1,14 @@
 {
-  "name": "zero-to-prod/:slug",
-  "description": ":description",
+  "name": "zero-to-prod/attribute-catalog",
+  "description": "Find every PHP attribute in a codebase and query it by fully qualified name.",
   "license": "MIT",
   "type": "library",
   "keywords": [
     "zero-to-prod",
-    ":slug"
+    "attribute-catalog"
   ],
   "readme": "./README.md",
-  "time": ":time",
+  "time": "2026-08-28",
   "authors": [
     {
       "name": "David Smith",
@@ -17,13 +17,13 @@
       "role": "maintainer"
     }
   ],
-  "homepage": "https://github.com/zero-to-prod/:slug",
+  "homepage": "https://github.com/zero-to-prod/attribute-catalog",
   "support": {
     "email": "dave0016@gmail.com",
-    "issues": "https://github.com/zero-to-prod/:slug/issues",
-    "source": "https://github.com/zero-to-prod/:slug",
-    "docs": "https://zero-to-prod.github.io/:slug/",
-    "security": "https://github.com/zero-to-prod/:slug/blob/main/SECURITY.md"
+    "issues": "https://github.com/zero-to-prod/attribute-catalog/issues",
+    "source": "https://github.com/zero-to-prod/attribute-catalog",
+    "docs": "https://zero-to-prod.github.io/attribute-catalog/",
+    "security": "https://github.com/zero-to-prod/attribute-catalog/blob/main/SECURITY.md"
   },
   "funding": [
     {
@@ -32,15 +32,17 @@
     }
   ],
   "require": {
-    "php": ">=7.1",
-    "zero-to-prod/package-helper": "^1.1.3"
+    "php": ">=8.2"
   },
   "require-dev": {
-    "phpunit/phpunit": "<12.0"
+    "phpunit/phpunit": "<12.0",
+    "phpstan/phpstan": "^2.2",
+    "laravel/pint": "^1.13",
+    "rector/rector": "^2.5"
   },
   "autoload": {
     "psr-4": {
-      "Zerotoprod\\:namespace\\": "src/"
+      "Zerotoprod\\AttributeCatalog\\": "src/"
     }
   },
   "autoload-dev": {
@@ -48,7 +50,22 @@
       "Tests\\": "tests/"
     }
   },
-  "bin": [
-    "bin/:slug"
-  ]
+  "scripts": {
+    "test": "./vendor/bin/phpunit",
+    "analyse": "./vendor/bin/phpstan analyse",
+    "format": "./vendor/bin/pint",
+    "lint": "./vendor/bin/pint --test",
+    "rector": "./vendor/bin/rector process --clear-cache",
+    "rector-lint": "./vendor/bin/rector process --dry-run --clear-cache",
+    "check": [
+      "@lint",
+      "@rector-lint",
+      "@analyse",
+      "@test"
+    ],
+    "fix": [
+      "@rector",
+      "@format"
+    ]
+  }
 }
