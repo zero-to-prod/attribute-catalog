@@ -1,0 +1,1 @@
+Not a PHP file, so the classmap walk has a non-source file to skip.

@@ -75,7 +75,7 @@ tests/
 |---|---|---|
 | Attributes, `ReflectionAttribute::IS_INSTANCEOF`, promotion | the whole idea, `instancesOf()` | 8.0 |
 | Enums, attributes on enum cases, `ReflectionClassConstant::isEnumCase()` | `Target`, `Tag::value()`, and most of what anyone tags | 8.1 |
-| `readonly class` | `Tag`, `Source`, `Catalog`, `Query` | 8.2 |
+| `readonly class` | `Tag`, `Source`, `AttributeCatalog`, `Query` | 8.2 |
 
 Only the last is cosmetic: `final class` with promoted `public readonly`
 properties drops the floor to **8.1** and changes nothing else. Below 8.1 the
@@ -137,7 +137,7 @@ These hold for every query, and each one is a test.
 
 ## Core API
 
-Five public types and five exceptions. Userland holds `Catalog`, receives `Tag`,
+Five public types and five exceptions. Userland holds `AttributeCatalog`, receives `Tag`,
 and names `Target` only when filtering by kind.
 
 ### Target
