@@ -347,35 +347,45 @@ final readonly class AttributeCatalog
         self::record($ReflectionClass->getAttributes(), $locations, $ReflectionClass->getName(), Target::classDeclaration, null);
 
         foreach ($ReflectionClass->getReflectionConstants() as $ReflectionClassConstant) {
+            if ($ReflectionClassConstant->getDeclaringClass()->getName() !== $class) {
+                continue;
+            }
+
             self::record(
                 $ReflectionClassConstant->getAttributes(),
                 $locations,
-                $ReflectionClassConstant->getDeclaringClass()->getName(),
+                $class,
                 $ReflectionClassConstant->isEnumCase() ? Target::enumCase : Target::classConstant,
                 $ReflectionClassConstant->getName(),
             );
         }
 
         foreach ($ReflectionClass->getProperties() as $ReflectionProperty) {
+            if ($ReflectionProperty->getDeclaringClass()->getName() !== $class) {
+                continue;
+            }
+
             self::record(
                 $ReflectionProperty->getAttributes(),
                 $locations,
-                $ReflectionProperty->getDeclaringClass()->getName(),
+                $class,
                 Target::property,
                 $ReflectionProperty->getName(),
             );
         }
 
         foreach ($ReflectionClass->getMethods() as $ReflectionMethod) {
-            $declaring = $ReflectionMethod->getDeclaringClass()->getName();
+            if ($ReflectionMethod->getDeclaringClass()->getName() !== $class) {
+                continue;
+            }
 
-            self::record($ReflectionMethod->getAttributes(), $locations, $declaring, Target::method, $ReflectionMethod->getName());
+            self::record($ReflectionMethod->getAttributes(), $locations, $class, Target::method, $ReflectionMethod->getName());
 
             foreach ($ReflectionMethod->getParameters() as $ReflectionParameter) {
                 self::record(
                     $ReflectionParameter->getAttributes(),
                     $locations,
-                    $declaring,
+                    $class,
                     Target::parameter,
                     $ReflectionMethod->getName().':'.$ReflectionParameter->getName(),
                 );
@@ -393,6 +403,10 @@ final readonly class AttributeCatalog
      */
     private static function record(array $ReflectionAttributes, array &$locations, string $class, Target $Target, ?string $member): void
     {
+        if ($ReflectionAttributes === []) {
+            return;
+        }
+
         $counts = [];
 
         foreach ($ReflectionAttributes as $ReflectionAttribute) {

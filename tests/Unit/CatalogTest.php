@@ -128,7 +128,7 @@ it('visits every declaration once, however often the source names it', function 
 it('keys inherited and trait members by their declaring class', function (): void {
     $Catalog = AttributeCatalog::scan(Source::classes([BaseFixture::class, ChildFixture::class, TraitUser::class]));
 
-    expect($Catalog->attribute(Tagged::class)->on(BaseFixture::class)->all())->toHaveCount(1)
+    expect($Catalog->attribute(Tagged::class)->on(BaseFixture::class)->all())->toHaveCount(3)
         ->and($Catalog->attribute(Tagged::class)->on(ChildFixture::class)->all())->toBeEmpty()
         ->and($Catalog->attribute(Tagged::class)->on(TraitUser::class)->all())->toHaveCount(1);
 });
@@ -243,4 +243,10 @@ it('reports a compiled location whose declaration has since gone', function (): 
     } finally {
         unlink($path);
     }
+});
+
+it('does not include parent class declarations when only child is scanned', function (): void {
+    $Catalog = AttributeCatalog::scan(Source::classes([ChildFixture::class]));
+
+    expect($Catalog->attribute(Tagged::class)->all())->toBeEmpty();
 });
