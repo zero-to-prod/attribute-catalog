@@ -10,6 +10,7 @@ use Reflector;
  * One attribute occurrence: the payload, the reflector that produced it, and where it was found.
  *
  * @template T of object
+ * @link https://github.com/zero-to-prod/attribute-catalog
  */
 final readonly class Tag
 {
@@ -19,6 +20,7 @@ final readonly class Tag
      * @param  class-string  $class  The declaring class.
      * @param  string|null  $member  The declaration's name; null for a class-level tag.
      *                               For a parameter it is `"{$method}:{$parameter}"`.
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public function __construct(
         public object $attribute,
@@ -31,6 +33,7 @@ final readonly class Tag
     /**
      * What the declaration holds: the case instance, the constant's value, the
      * property's default, or null.
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public function value(): mixed
     {
