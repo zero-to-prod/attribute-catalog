@@ -9,6 +9,7 @@ use Zerotoprod\AttributeCatalog\Exceptions\TagNotFoundException;
  * lookup rather than by filtering.
  *
  * @template T of object
+ * @link https://github.com/zero-to-prod/attribute-catalog
  */
 final readonly class Query
 {
@@ -16,6 +17,7 @@ final readonly class Query
      * @internal
      *
      * @param  list<class-string>  $names
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public function __construct(
         private AttributeCatalog $Catalog,
@@ -30,6 +32,7 @@ final readonly class Query
      * Every tagged member of one class.
      *
      * @return self<T>
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public function on(string $class): self
     {
@@ -43,6 +46,7 @@ final readonly class Query
      * @param  string  $class  Fully Qualified Class Name
      * @param  string|null  $member  Property, case name, or null for a class-level tag
      * @return self<T>
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public function class(string $class, ?string $member): self
     {
@@ -54,6 +58,7 @@ final readonly class Query
 
     /**
      * @return self<T>
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public function kind(Target $Target): self
     {
@@ -65,6 +70,7 @@ final readonly class Query
 
     /**
      * @return list<Tag<T>>
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public function all(): array
     {
@@ -78,6 +84,7 @@ final readonly class Query
      * Null when there is nothing.
      *
      * @return Tag<T>|null
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public function first(): ?Tag
     {
@@ -88,6 +95,7 @@ final readonly class Query
      * Throws when there is nothing.
      *
      * @return Tag<T>
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public function one(): Tag
     {

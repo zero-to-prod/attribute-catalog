@@ -18,24 +18,43 @@ use Zerotoprod\AttributeCatalog\Internal\Declares;
  * Each case carries its own facts. Reading them back is the same move the package
  * exists to offer, done here with plain reflection rather than a `Catalog`, since
  * placement validation is what would ask.
+ * @link https://github.com/zero-to-prod/attribute-catalog
  */
 enum Target
 {
+    /**
+     * @link https://github.com/zero-to-prod/attribute-catalog
+     */
     #[Declares(flag: Attribute::TARGET_CLASS)]
     case classDeclaration;
 
+    /**
+     * @link https://github.com/zero-to-prod/attribute-catalog
+     */
     #[Declares(flag: Attribute::TARGET_CLASS_CONSTANT, reflector: ReflectionClassConstant::class)]
     case classConstant;
 
+    /**
+     * @link https://github.com/zero-to-prod/attribute-catalog
+     */
     #[Declares(flag: Attribute::TARGET_CLASS_CONSTANT, reflector: ReflectionClassConstant::class)]
     case enumCase;
 
+    /**
+     * @link https://github.com/zero-to-prod/attribute-catalog
+     */
     #[Declares(flag: Attribute::TARGET_PROPERTY, reflector: ReflectionProperty::class)]
     case property;
 
+    /**
+     * @link https://github.com/zero-to-prod/attribute-catalog
+     */
     #[Declares(flag: Attribute::TARGET_METHOD, reflector: ReflectionMethod::class)]
     case method;
 
+    /**
+     * @link https://github.com/zero-to-prod/attribute-catalog
+     */
     #[Declares(flag: Attribute::TARGET_PARAMETER)]
     case parameter;
 
@@ -43,6 +62,7 @@ enum Target
      * The `Attribute::TARGET_*` flag this kind is declared with.
      *
      * @internal
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public function flag(): int
     {
@@ -56,6 +76,7 @@ enum Target
      * @internal
      *
      * @return class-string<ReflectionClassConstant|ReflectionProperty|ReflectionMethod>|null
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public function reflector(): ?string
     {

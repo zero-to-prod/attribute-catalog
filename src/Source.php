@@ -13,6 +13,7 @@ use Zerotoprod\AttributeCatalog\Exceptions\UnreadableClassException;
  * A set of classes, however that set was computed.
  *
  * @phpstan-import-type Locations from AttributeCatalog
+ * @link https://github.com/zero-to-prod/attribute-catalog
  */
 final readonly class Source
 {
@@ -29,6 +30,7 @@ final readonly class Source
      * A literal list.
      *
      * @param  list<class-string>  $classes
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public static function classes(array $classes): self
     {
@@ -37,6 +39,7 @@ final readonly class Source
 
     /**
      * Every class under a namespace prefix, via the registered composer autoloader.
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public static function classmap(string $prefix): self
     {
@@ -74,6 +77,7 @@ final readonly class Source
 
     /**
      * Locations written by `Catalog::compile()`.
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public static function compiled(string $path): self
     {
@@ -87,6 +91,9 @@ final readonly class Source
         return new self([], $locations);
     }
 
+    /**
+     * @link https://github.com/zero-to-prod/attribute-catalog
+     */
     public function with(self $Source): self
     {
         return new self(

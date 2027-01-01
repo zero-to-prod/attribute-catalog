@@ -23,6 +23,7 @@ use Zerotoprod\AttributeCatalog\Exceptions\UnreadableClassException;
  * instantiated until a terminal method asks for it.
  *
  * @phpstan-type Locations array<class-string, array<class-string, array<string, array<string, int>>>>
+ * @link https://github.com/zero-to-prod/attribute-catalog
  */
 final readonly class AttributeCatalog
 {
@@ -39,6 +40,7 @@ final readonly class AttributeCatalog
      * Visit every declaration in the source once, recording where each attribute appears.
      *
      * @throws ReflectionException
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public static function scan(Source $Source): self
     {
@@ -58,6 +60,7 @@ final readonly class AttributeCatalog
      *
      * @param  class-string<T>  $attribute
      * @return Query<T>
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public function attribute(string $attribute): Query
     {
@@ -76,6 +79,7 @@ final readonly class AttributeCatalog
      *
      * @param  class-string<T>  $attribute
      * @return Query<T>
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public function instancesOf(string $attribute): Query
     {
@@ -87,6 +91,7 @@ final readonly class AttributeCatalog
 
     /**
      * Write this catalog's locations to a file readable by `Source::compiled()`.
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public function compile(string $path): void
     {
@@ -99,6 +104,7 @@ final readonly class AttributeCatalog
      * @param  Locations  $a
      * @param  Locations  $b
      * @return Locations
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public static function merge(array $a, array $b): array
     {
@@ -122,6 +128,7 @@ final readonly class AttributeCatalog
      *
      * @param  list<class-string>  $names
      * @return list<Tag<object>>
+     * @link https://github.com/zero-to-prod/attribute-catalog
      */
     public function resolve(array $names, ?string $class, bool $hasMember, ?string $member, ?Target $kind): array
     {
